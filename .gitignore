@@ -25,3 +25,13 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Environment files
+.env.*
+!.env.example
+
+# Frontend environment files
+/frontend/.env
+/frontend/.env.*
+!/frontend/.env.example
+
