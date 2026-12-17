@@ -1,58 +1,305 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Nexus
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+### Employee Management System with Dynamic Role-Based Access Control
 
-## About Laravel
+Nexus is an employee management system built with Laravel and React, featuring a Role-Based Access Control (RBAC) architecture.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The project focuses on providing a structured way to manage employee records, authenticate users, and enforce permission-based access to protected operations through a RESTful API.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Overview
 
-## Learning Laravel
+Nexus is designed with a separated frontend and backend architecture.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+The backend provides authentication, employee management, and dynamic authorization through roles and permissions.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+The frontend provides a responsive interface that communicates with the backend exclusively through HTTP API requests.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Key Features
 
-## Agentic Development
+- User authentication using Laravel Sanctum.
+- Token-based API authentication.
+- Dynamic Role-Based Access Control (RBAC).
+- Role and permission relationships.
+- Permission-based API authorization.
+- Employee CRUD operations.
+- Employee listing with pagination.
+- Backend validation and structured JSON responses.
+- Independent frontend and backend applications.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
-```bash
-composer require laravel/boost --dev
+## Architecture
 
-php artisan boost:install
+Nexus follows a decoupled architecture:
+
+```text
+Nexus/
+│
+├── app/                 # Laravel application
+├── bootstrap/
+├── config/
+├── database/
+├── routes/              # API routes
+├── tests/
+│
+├── frontend/            # React application
+│
+├── public/
+├── resources/
+├── storage/
+│
+├── .env.example
+├── artisan
+├── composer.json
+└── README.md
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+The frontend and backend are separate applications that communicate through the REST API.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Technology Stack
 
-## Code of Conduct
+### Backend
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- PHP
+- Laravel 13
+- PostgreSQL
+- Laravel Sanctum
+- RESTful API
+- Role-Based Access Control (RBAC)
 
-## Security Vulnerabilities
+### Frontend
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- React
+- TypeScript
+- Vite
+- Axios
+- React Router
+- Lucide React
+
+---
+
+## Authentication
+
+Nexus uses Laravel Sanctum for token-based authentication.
+
+Available authentication endpoints:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/login` | Authenticate a user |
+| POST | `/api/register` | Register a user |
+| POST | `/api/logout` | Revoke current token |
+| GET | `/api/me` | Retrieve authenticated user |
+
+Protected endpoints require a valid Bearer Token.
+
+---
+
+## Role-Based Access Control (RBAC)
+
+Nexus implements a dynamic authorization system based on roles and permissions.
+
+### Database Relationships
+
+- Users can have multiple roles.
+- Roles can have multiple permissions.
+- Permissions are assigned to roles.
+- Users inherit permissions through their assigned roles.
+
+### Example Permissions
+
+| Permission | Description |
+|---|---|
+| `create-employee` | Create employees |
+| `view-employees` | View employee records |
+| `update-employee` | Update employee records |
+| `delete-employee` | Delete employee records |
+
+### Authorization
+
+Protected API routes use permission middleware to verify whether the authenticated user has the required permission.
+
+Unauthorized requests receive appropriate HTTP responses:
+
+- `401 Unauthorized`: Authentication is required.
+- `403 Forbidden`: The user lacks the required permission.
+
+---
+
+## Employee Management API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/employees` | List employees |
+| GET | `/api/employees/{id}` | Retrieve employee details |
+| POST | `/api/employees` | Create an employee |
+| PUT | `/api/employees/{id}` | Update an employee |
+| DELETE | `/api/employees/{id}` | Delete an employee |
+
+Employee records include:
+
+- First name
+- Last name
+- Email
+- Phone
+- Job title
+- Salary
+- Creator information
+
+Employee listing supports pagination.
+
+---
+
+## Installation and Setup
+
+### Prerequisites
+
+Make sure you have installed:
+
+- PHP
+- Composer
+- PostgreSQL
+- Node.js and npm
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/27waab/Nexus.git
+cd Nexus
+```
+
+### 2. Backend Setup
+
+Install PHP dependencies:
+
+```bash
+composer install
+```
+
+Create your environment file:
+
+```bash
+cp .env.example .env
+```
+
+Generate the application key:
+
+```bash
+php artisan key:generate
+```
+
+Configure your PostgreSQL database credentials in `.env`.
+
+Run database migrations:
+
+```bash
+php artisan migrate
+```
+
+Start the Laravel development server:
+
+```bash
+php artisan serve
+```
+
+Backend API:
+
+```text
+http://127.0.0.1:8000/api
+```
+
+### 3. Frontend Setup
+
+Navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create the environment file:
+
+```bash
+cp .env.example .env
+```
+
+Configure the API URL:
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8000/api
+```
+
+Start the frontend development server:
+
+```bash
+npm run dev
+```
+
+The frontend will be available at the URL displayed by Vite, usually:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## Security
+
+- Authentication is handled through Laravel Sanctum.
+- Protected operations require authentication.
+- Permission checks are enforced by the backend.
+- Environment files containing secrets must never be committed.
+- Authorization decisions are enforced server-side.
+
+---
+
+## Current Project Status
+
+The project currently includes:
+
+- Backend authentication.
+- Sanctum token management.
+- Dynamic RBAC implementation.
+- Permission-protected employee operations.
+- Employee CRUD API.
+- Independent React frontend.
+- Frontend API integration.
+
+Role and permission management through dedicated frontend/API management interfaces is planned for a future version.
+
+---
+
+## Future Improvements
+
+Planned improvements include:
+
+- User management.
+- Role management interface.
+- Permission management interface.
+- Employee-to-user account association.
+- More advanced dashboard analytics.
+- Expanded automated testing.
+
+---
+
+## Author
+
+**Awab Abdelbagi**
+
+GitHub: [@27waab](https://github.com/27waab)
+
+---
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is currently developed as a personal project.
